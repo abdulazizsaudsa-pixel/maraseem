@@ -1,0 +1,4 @@
+const V='mr-v1',F=['./','./index.html','./icon-192.png','./js/models.js','./js/core.js','./js/studio.js','./js/ai.js','./js/views1.js','./js/views2.js','./js/wed1.js','./js/wed2.js','./js/wed3.js','./js/home.js','./js/wed3d.js','./js/boot.js'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&new URL(e.request.url).origin===location.origin){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});
